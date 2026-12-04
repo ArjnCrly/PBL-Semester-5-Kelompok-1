@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../models/history_entry.dart';
-import '../models/plant_organ.dart';
 import '../state/history_store.dart';
 import '../theme/app_theme.dart';
 import 'history_detail_screen.dart';
@@ -18,20 +17,14 @@ class HistoryScreen extends StatefulWidget {
 class _HistoryScreenState extends State<HistoryScreen> {
   _Filter _filter = _Filter.all;
 
-  /// Organ yang dipilih. Null berarti semua organ.
-  PlantOrgan? _organ;
-
   List<HistoryEntry> _apply(List<HistoryEntry> all) {
-    final byStatus = switch (_filter) {
+    return switch (_filter) {
       _Filter.all => all,
       _Filter.healthy =>
         all.where((e) => e.status == HistoryStatus.healthy).toList(),
       _Filter.needsTreatment =>
         all.where((e) => e.status == HistoryStatus.needsTreatment).toList(),
     };
-
-    if (_organ == null) return byStatus;
-    return byStatus.where((e) => e.organ == _organ).toList();
   }
 
   Future<void> _confirmClear() async {
@@ -112,30 +105,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   _FilterChip(key: const ValueKey('filter-healthy'), label: 'Sehat', active: _filter == _Filter.healthy, onTap: () => setState(() => _filter = _Filter.healthy)),
                   const SizedBox(width: 10),
                   _FilterChip(key: const ValueKey('filter-needs-treatment'), label: 'Perlu Ditangani', active: _filter == _Filter.needsTreatment, onTap: () => setState(() => _filter = _Filter.needsTreatment)),
-                ],
-              ),
-            ),
-            const SizedBox(height: 10),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  _FilterChip(
-                    key: const ValueKey('organ-all'),
-                    label: 'Semua organ',
-                    active: _organ == null,
-                    onTap: () => setState(() => _organ = null),
-                  ),
-                  const SizedBox(width: 10),
-                  for (final organ in PlantOrgan.values) ...[
-                    _FilterChip(
-                      key: ValueKey('organ-${organ.name}'),
-                      label: organ.label,
-                      active: _organ == organ,
-                      onTap: () => setState(() => _organ = organ),
-                    ),
-                    const SizedBox(width: 10),
-                  ],
                 ],
               ),
             ),

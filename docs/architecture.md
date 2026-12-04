@@ -211,9 +211,9 @@ dragoncare-backend/
 - Belum ada fitur hapus-banyak (hapus seluruh riwayat) di UI; API
   `HistoryStore.clear` sudah tersedia, sedangkan hapus per entri sudah ada
   di layar detail.
-- Filter riwayat tersedia dalam dua baris: status (Semua/Sehat/Perlu
-  Ditangani) dan organ (Semua organ/Batang/Buah). Keduanya bisa dikombinasikan.
-  Entri lama tanpa `organ` hanya muncul pada pilihan "Semua organ".
+- Filter riwayat berdasarkan status: Semua/Sehat/Perlu Ditangani.
+  Kolom `organ` tetap disimpan dan ditampilkan di layar detail, tetapi belum
+  dipakai sebagai filter karena baris chip tambahan terlalu ramai.
 - Tombol **Hapus semua** ada di kepala layar riwayat (hanya tampil bila ada
   catatan) dan memakai dialog konfirmasi sebelum memanggil
   `HistoryStore.clear()`.

@@ -1,5 +1,4 @@
 import 'package:dragoncare/models/diagnosis.dart';
-import 'package:dragoncare/models/plant_organ.dart';
 import 'package:dragoncare/screens/history_screen.dart';
 import 'package:dragoncare/state/history_store.dart';
 import 'package:flutter/material.dart';
@@ -121,63 +120,6 @@ void main() {
 
     expect(find.text('Optimal'), findsOneWidget);
     expect(find.text('Busuk Batang'), findsNothing);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('filter organ hanya menampilkan catatan organ tersebut', (
-    tester,
-  ) async {
-    await HistoryStore.instance.addFromDiagnosis(
-      Diagnosis(
-        name: 'Batang - Karat',
-        confidence: 90.0,
-        symptom: '-',
-        cause: '-',
-        recommendation: '-',
-        organ: PlantOrgan.batang,
-        imagePath: 'assets/images/batang_sakit.jpg',
-        time: DateTime(2026, 10, 22, 9, 0),
-      ),
-    );
-    await HistoryStore.instance.addFromDiagnosis(
-      Diagnosis(
-        name: 'Buah - Busuk Hitam',
-        confidence: 91.0,
-        symptom: '-',
-        cause: '-',
-        recommendation: '-',
-        organ: PlantOrgan.buah,
-        imagePath: 'assets/images/batang_sakit.jpg',
-        time: DateTime(2026, 10, 23, 9, 0),
-      ),
-    );
-    await pumpHistory(tester);
-
-    await tester.tap(find.byKey(const ValueKey('organ-buah')));
-    await tester.pump();
-
-    expect(find.text('Busuk Hitam'), findsOneWidget);
-    expect(find.text('Karat'), findsNothing);
-    expect(tester.takeException(), isNull);
-
-    // Kembali ke semua organ.
-    await tester.tap(find.byKey(const ValueKey('organ-all')));
-    await tester.pump();
-
-    expect(find.text('Karat'), findsOneWidget);
-    expect(find.text('Busuk Hitam'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('filter organ kosong menampilkan pesan khusus', (tester) async {
-    // Entri lama tanpa organ tidak boleh muncul saat filter organ dipilih.
-    await HistoryStore.instance.addFromDiagnosis(sampleDiagnosis());
-    await pumpHistory(tester);
-
-    await tester.tap(find.byKey(const ValueKey('organ-batang')));
-    await tester.pump();
-
-    expect(find.text('Tidak ada catatan pada filter ini'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
