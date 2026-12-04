@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
-import '../widgets/animated_press_button.dart';
 
 class GuideScreen extends StatelessWidget {
   const GuideScreen({super.key});

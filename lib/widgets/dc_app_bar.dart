@@ -36,7 +36,7 @@ class DcAppBar extends StatelessWidget {
               'assets/images/logo.png',
               width: 38,
               height: 38,
-              errorBuilder: (_, __, ___) => Container(
+              errorBuilder: (_, _, _) => Container(
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(

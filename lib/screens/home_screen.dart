@@ -92,9 +92,13 @@ class HomeScreen extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              'Tips Perawatan Cepat',
-              style: dc(18, weight: FontWeight.w800),
+            Flexible(
+              child: Text(
+                'Tips Perawatan Cepat',
+                style: dc(18, weight: FontWeight.w800),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
             if (onOpenGuide != null)
               AnimatedPress(

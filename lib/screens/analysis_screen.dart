@@ -11,12 +11,14 @@ class AnalysisScreen extends StatelessWidget {
     required this.onSave,
     required this.onShare,
     required this.onCorrect,
+    required this.onScanAgain,
   });
 
   final Diagnosis diagnosis;
   final VoidCallback onSave;
   final VoidCallback onShare;
   final VoidCallback onCorrect;
+  final VoidCallback onScanAgain;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +29,9 @@ class AnalysisScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(24),
           child: AspectRatio(
             aspectRatio: 398 / 298,
-            child: Image.asset(diagnosis.imagePath, fit: BoxFit.cover),
+            child: diagnosis.imageBytes != null
+                ? Image.memory(diagnosis.imageBytes!, fit: BoxFit.cover)
+                : Image.asset(diagnosis.imagePath, fit: BoxFit.cover),
           ),
         ),
         const SizedBox(height: 28),
@@ -107,6 +111,13 @@ class AnalysisScreen extends StatelessWidget {
                     child: _ActionButton(icon: Icons.bookmark_border_rounded, label: 'Simpan Riwayat', onTap: onSave),
                   ),
                 ],
+              ),
+              const SizedBox(height: 12),
+              DcAnimatedButton(
+                onPressed: onScanAgain,
+                icon: Icons.photo_camera_rounded,
+                label: 'Scan Ulang',
+                height: 52,
               ),
               const SizedBox(height: 4),
               Center(

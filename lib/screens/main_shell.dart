@@ -37,7 +37,10 @@ class _MainShellState extends State<MainShell> {
                     onOpenHistory: () => _go(2),
                     onOpenGuide: () => _go(3),
                   ),
-                  ScanFlow(onOpenHistory: () => _go(2)),
+                  ScanFlow(
+                    active: _index == 1,
+                    onOpenHistory: () => _go(2),
+                  ),
                   const HistoryScreen(),
                   const GuideScreen(),
                 ],
