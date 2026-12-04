@@ -51,7 +51,7 @@ if [[ "$ONLY_WEB" -eq 0 ]]; then
     exit 1
   fi
 
-  WEB_PORT="$WEB_PORT" FLASK_PORT="$BACKEND_PORT" \
+  WEB_PORT="$WEB_PORT" APP_PORT="$BACKEND_PORT" \
     "$BACKEND_DIR/scripts/run_backend.sh" &
   BACKEND_PID=$!
 

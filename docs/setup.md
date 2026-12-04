@@ -8,7 +8,7 @@ Proyek ini terdiri dari **dua repositori**:
 | Repositori | Isi | URL |
 | --- | --- | --- |
 | `dragoncare-app` | Aplikasi Flutter (repo ini) | <https://github.com/ArjnCrly/PBL-Semester-5-Kelompok-1> |
-| `dragoncare-backend` | REST API Flask + model TFLite | <https://github.com/danielassaqovi/dragoncare-backend> |
+| `dragoncare-backend` | REST API FastAPI + model TFLite | <https://github.com/danielassaqovi/dragoncare-backend> |
 
 ## 0. Prasyarat
 
@@ -84,10 +84,18 @@ curl -s http://127.0.0.1:5000/api/health
 
 Harus muncul `"model_loaded":true` dan kedua organ `"loaded":true`.
 
+Dokumentasi interaktif API tersedia di <http://127.0.0.1:5000/docs>.
+
 Jika port 5000 sudah dipakai program lain:
 
 ```bash
-FLASK_PORT=5002 ./scripts/run_backend.sh
+APP_PORT=5002 ./scripts/run_backend.sh
+```
+
+Alternatif tanpa memasang Python (butuh Docker):
+
+```bash
+docker compose up --build
 ```
 
 ## 5. Jalankan aplikasi

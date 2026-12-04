@@ -7,11 +7,11 @@ DragonCare terdiri dari dua repositori yang dijalankan terpisah:
 | Repositori | Isi |
 | --- | --- |
 | `dragoncare-app` (repo ini) | Aplikasi Flutter |
-| `dragoncare-backend` | REST API Flask + model TFLite |
+| `dragoncare-backend` | REST API FastAPI + model TFLite |
 
 ```
 ┌──────────────────────┐        HTTP (multipart)       ┌──────────────────────┐
-│  Flutter app         │  ──────────────────────────►  │  Flask backend       │
+│  Flutter app         │  ──────────────────────────►  │  FastAPI backend     │
 │  lib/                │                               │  app/                │
 │                      │  ◄──────────────────────────  │                      │
 │  • kamera / galeri   │        JSON prediksi          │  • validasi gambar   │
@@ -124,7 +124,7 @@ bahwa data hanya tersimpan di memori.
 | `HistoryStore` | Cache memori + notifikasi ke UI | Menulis SQL sendiri |
 | `HistoryRepository` | Seluruh query SQL tabel riwayat | Mengurus tampilan |
 | `AppDatabase` | Koneksi, skema, migrasi | Berisi logika bisnis |
-| Flask routes | Kontrak HTTP, kode status, validasi organ | Memuat model per request |
+| FastAPI routes | Kontrak HTTP, kode status, validasi organ | Memuat model per request |
 | `model_service` | Pemuatan model, inferensi, thread-safety | Mengubah pixel |
 | `image_service` | Validasi format, EXIF, resize | Menormalisasi nilai piksel |
 
@@ -217,6 +217,7 @@ dragoncare-backend/
 - Tombol **Hapus semua** ada di kepala layar riwayat (hanya tampil bila ada
   catatan) dan memakai dialog konfirmasi sebelum memanggil
   `HistoryStore.clear()`.
-- Backend memakai development server Flask, belum WSGI produksi.
+- Backend berjalan di Uvicorn (ASGI) dengan satu worker; setiap worker
+  memuat model sendiri sehingga penambahan worker menambah RAM.
 - Belum ada autentikasi maupun rate limiting.
 - Live camera di Flutter Web hanya berjalan pada `localhost` atau HTTPS.

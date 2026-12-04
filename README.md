@@ -10,7 +10,7 @@ berada di repositori terpisah:
 > **Backend:** <https://github.com/danielassaqovi/dragoncare-backend>
 
 ```
-Aplikasi Flutter  --POST /api/predict-->  Backend Flask + TFLite
+Aplikasi Flutter  --POST /api/predict-->  Backend FastAPI + TFLite
                   <--kelas + confidence--
 ```
 
