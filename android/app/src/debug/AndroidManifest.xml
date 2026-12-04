@@ -4,4 +4,9 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Hanya untuk development: izinkan HTTP ke Flask lokal (mis.
+         http://10.0.2.2:5000 atau IP LAN). Build release tidak memakai
+         konfigurasi ini, sehingga HTTPS tetap menjadi bawaan production. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>

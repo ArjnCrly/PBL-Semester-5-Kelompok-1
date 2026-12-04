@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>DragonCare memerlukan kamera untuk memfoto batang atau buah naga.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>DragonCare memerlukan akses galeri untuk memilih foto tanaman buah naga.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

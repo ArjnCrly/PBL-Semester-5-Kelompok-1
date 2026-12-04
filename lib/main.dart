@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'screens/splash_screen.dart';
+import 'state/history_store.dart';
 import 'theme/app_theme.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   SystemChrome.setSystemUIOverlayStyle(
@@ -13,6 +14,11 @@ void main() {
       statusBarIconBrightness: Brightness.dark,
     ),
   );
+
+  // Riwayat dibaca dari database SQLite sebelum UI tampil, agar daftar
+  // sudah terisi saat layar Riwayat pertama kali dibuka.
+  await HistoryStore.instance.init();
+
   runApp(const DragonCareApp());
 }
 
