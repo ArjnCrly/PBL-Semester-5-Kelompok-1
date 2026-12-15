@@ -34,9 +34,10 @@ class ApiService {
       'POST',
       ApiConfig.endpoint('/api/predict'),
     );
+    final safeFilename = filename.trim().isEmpty ? 'capture.jpg' : filename;
     request.fields['organ'] = organ;
     request.files.add(
-      http.MultipartFile.fromBytes('image', imageBytes, filename: filename),
+      http.MultipartFile.fromBytes('image', imageBytes, filename: safeFilename),
     );
 
     try {

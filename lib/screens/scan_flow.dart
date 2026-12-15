@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -7,6 +8,7 @@ import '../models/diagnosis.dart';
 import '../services/api_service.dart';
 import '../state/history_store.dart';
 import '../theme/app_theme.dart';
+import '../widgets/non_dragon_dialog.dart';
 import '../widgets/save_success_dialog.dart';
 import 'analysis_screen.dart';
 import 'scan_screen.dart';
@@ -115,7 +117,11 @@ class _ScanFlowState extends State<ScanFlow> {
       });
     } on ApiException catch (error) {
       if (!mounted) return;
-      _toast(_friendlyError(error));
+      if (error.code == 'NOT_DRAGON_FRUIT') {
+        await showNonDragonDialog(context, message: error.message);
+      } else {
+        _toast(friendlyApiErrorMessage(error));
+      }
     } catch (_) {
       if (!mounted) return;
       _toast('Terjadi kesalahan saat memproses gambar.');
@@ -151,25 +157,6 @@ class _ScanFlowState extends State<ScanFlow> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(msg)));
-  }
-
-  String _friendlyError(ApiException error) {
-    switch (error.code) {
-      case 'CONNECTION_ERROR':
-        return 'Backend tidak aktif. Jalankan Flask dan periksa alamat API.';
-      case 'TIMEOUT':
-        return 'Waktu permintaan habis. Periksa koneksi lalu coba lagi.';
-      case 'MODEL_NOT_LOADED':
-        return 'Model di backend belum siap. Periksa log backend.';
-      case 'INVALID_IMAGE':
-      case 'UNSUPPORTED_FORMAT':
-      case 'EMPTY_FILE':
-        return 'Gambar tidak valid atau formatnya tidak didukung.';
-      case 'INVALID_ORGAN':
-        return 'Jenis tanaman tidak dikenali oleh backend.';
-      default:
-        return error.message;
-    }
   }
 
   @override
@@ -243,5 +230,32 @@ class _PredictionLoadingOverlay extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Memetakan [ApiException] menjadi pesan ramah pengguna (dibedakan untuk Web/CORS).
+String friendlyApiErrorMessage(ApiException error, {bool isWeb = kIsWeb}) {
+  switch (error.code) {
+    case 'CONNECTION_ERROR':
+      if (isWeb) {
+        return 'Gagal terhubung ke backend. Pastikan server berjalan dan CORS aktif untuk origin web ini.';
+      }
+      return 'Backend tidak aktif. Jalankan server backend dan periksa alamat API.';
+    case 'TIMEOUT':
+      return 'Waktu permintaan habis. Periksa koneksi lalu coba lagi.';
+    case 'MODEL_NOT_LOADED':
+      return 'Model di backend belum siap. Periksa log backend.';
+    case 'NOT_DRAGON_FRUIT':
+      return 'Objek bukan batang atau buah naga. Pastikan foto jelas ke tanaman.';
+    case 'NO_IMAGE':
+      return 'Berkas foto tidak valid. Coba ambil ulang atau pilih dari galeri.';
+    case 'INVALID_IMAGE':
+    case 'UNSUPPORTED_FORMAT':
+    case 'EMPTY_FILE':
+      return 'Gambar tidak valid atau formatnya tidak didukung.';
+    case 'INVALID_ORGAN':
+      return 'Jenis tanaman tidak dikenali oleh backend.';
+    default:
+      return error.message;
   }
 }
