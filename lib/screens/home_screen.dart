@@ -36,7 +36,7 @@ class HomeScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Halo, Selamat Datang! 👋',
+                    'Halo, Selamat Datang! ',
                     style: dc(26, weight: FontWeight.w800, height: 1.2),
                   ),
                   const SizedBox(height: 6),
@@ -94,7 +94,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             Flexible(
               child: Text(
-                'Tips Perawatan Cepat',
+                'Perawatan Cepat',
                 style: dc(18, weight: FontWeight.w800),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -140,7 +140,6 @@ class HomeScreen extends StatelessWidget {
             physics: const BouncingScrollPhysics(),
             children: [
               _TipItem(
-                emoji: '💧',
                 title: 'Penyiraman Seimbang',
                 desc:
                     'Hindari genangan air pada akar untuk cegah busuk pangkal batang.',
@@ -149,7 +148,6 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               _TipItem(
-                emoji: '✂️',
                 title: 'Pemangkasan Cabang',
                 desc:
                     'Pangkas cabang yang terserang bercak agar nutrisi tetap optimal.',
@@ -158,7 +156,6 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               _TipItem(
-                emoji: '☀️',
                 title: 'Cahaya Maksimal',
                 desc:
                     'Pastikan terkena sinar matahari langsung minimal 6 jam sehari.',
@@ -376,14 +373,12 @@ class _StatCard extends StatelessWidget {
 
 class _TipItem extends StatelessWidget {
   const _TipItem({
-    required this.emoji,
     required this.title,
     required this.desc,
     required this.color,
     this.onTap,
   });
 
-  final String emoji;
   final String title;
   final String desc;
   final Color color;
@@ -408,19 +403,11 @@ class _TipItem extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Text(emoji, style: const TextStyle(fontSize: 20)),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    title,
-                    style: dc(13.5, weight: FontWeight.w800),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
+            Text(
+              title,
+              style: dc(13.5, weight: FontWeight.w800),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
             const SizedBox(height: 8),
             Expanded(
