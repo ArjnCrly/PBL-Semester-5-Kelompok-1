@@ -120,14 +120,14 @@ class AnalysisScreen extends StatelessWidget {
                 height: 52,
               ),
               const SizedBox(height: 4),
-              Center(
-                child: TextButton.icon(
-                  onPressed: onCorrect,
-                  icon: const Icon(Icons.edit_note_rounded, size: 20, color: DcColors.textSecondary),
-                  label: Text('Koreksi Manual Diagnosis',
-                      style: dc(14, weight: FontWeight.w700, color: DcColors.textSecondary)),
-                ),
-              ),
+              // Center(
+              //   child: TextButton.icon(
+              //     onPressed: onCorrect,
+              //     icon: const Icon(Icons.edit_note_rounded, size: 20, color: DcColors.textSecondary),
+              //     label: Text('Koreksi Manual Diagnosis',
+              //         style: dc(14, weight: FontWeight.w700, color: DcColors.textSecondary)),
+              //   ),
+              // ),
             ],
           ),
         ),
